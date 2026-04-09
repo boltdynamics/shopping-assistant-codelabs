@@ -1,0 +1,202 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Build your own personal AI shopping assistant using Google Gemini.</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14"></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  id="personal-ai-shopping-assistant"
+                  title="Build your own personal AI shopping assistant using Google Gemini."
+                  environment="web"
+                  feedback-link="">
+    
+      <google-codelab-step label="Context" duration="0">
+        <p>Welcome to the Google Build With AI event series!</p>
+<p>In this hands-on workshop, we will explore how to leverage Google Gemini to create a powerful personal AI shopping assistant. This session is designed for developers, data scientists, and anyone eager to harness AI to streamline workflows, unlock new possibilities, and drive innovation in their projects and everyday life.</p>
+<h2 is-upgraded>A sneak peak into what you will be building today</h2>
+<p>The application will be deployed publicly accessible via a URL. Features include product recommendations, price comparisons, and personalized shopping experiences. <img alt="shopbot" src="img/daf6ae9c441dcd0.png"></p>
+<h2 class="checklist" is-upgraded>What you&#39;ll learn</h2>
+<ul class="checklist">
+<li>How to use Google AI Studio to build a &#34;demo&#34; shopping assistant app</li>
+<li>How to write an effective prompt on Google AI Studio (using Gemini) to create an app</li>
+<li>How to deploy your app publicly making it accessible via a public URL from anywhere</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Prerequisites" duration="0">
+        <p>Before starting this workshop, ensure you have:</p>
+<ul>
+<li>A Google account to access Google Cloud services (GCP credits are provided; usually $5 USD worth of credits)</li>
+<li>A web browser (like Chrome) to run Google AI Studio</li>
+<li>Interest in practical applications of generative AI</li>
+</ul>
+<p><strong>Note:</strong> Please be aware of the <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank">AI Studio Pricing</a> and <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank">Vertex AI Pricing</a></p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Getting Started" duration="0">
+        <p>In this workshop, you will build a shopping assistant by iterating on prompts in <a href="https://aistudio.google.com/" target="_blank">Google AI Studio</a>. You will start with a bare-bones prompt and iteratively refine it into a polished, persona-driven assistant.</p>
+<p>Open <a href="https://aistudio.google.com/" target="_blank">Google AI Studio</a> and click <strong>Build</strong> to get started. <img alt="Google AI Studio" src="img/c5afa82ba5c60850.png"><img alt="Google AI Studio Build" src="img/56ca40be936cb981.png"></p>
+<p><strong>Note:</strong> Google AI Studio is for personal use cases, whereas Vertex AI is for professional or enterprise use cases. Vertex AI now has Vertex AI Studio.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Prompt 1 — Your First Shopping Assistant" duration="0">
+        <p>Let&#39;s start simple. We will give the model a minimal system instruction and a user query to see what it can do out of the box.</p>
+<h2 is-upgraded>Step 1: Set the system instructions</h2>
+<p>In AI Studio, find the <strong>System instructions</strong> panel and paste the following:</p>
+<pre><code>You are a shopping assistant. Help users find the best prices for products they are looking for.
+</code></pre>
+<h2 is-upgraded>Step 2: Send a user message</h2>
+<p>In the chat input, type:</p>
+<pre><code>I am looking for a protein bar - musashi cookies and cream (45g protein content).
+</code></pre>
+<h2 is-upgraded>Step 3: Observe the response</h2>
+<p>Run the prompt and look at what Gemini returns. Notice:</p>
+<ul>
+<li>Does it find real prices?</li>
+<li>Does it tell you <em>where</em> to buy the product?</li>
+<li>Is the response format easy to scan?</li>
+</ul>
+<p>You will likely find the response is helpful but vague — it lacks structure and won&#39;t ground its answers in real-time data. Let&#39;s fix that.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Prompt 2 — Add Structure and Google Search" duration="0">
+        <p>A good shopping assistant needs to do more than just know about products — it needs to search for live prices and present them clearly. In this step we give the model explicit instructions on <em>how</em> to respond.</p>
+<h2 is-upgraded>Step 1: Update the system instructions</h2>
+<p>Replace your system instructions with the following:</p>
+<pre><code>You are a helpful AI shopping assistant. When a user asks about a product, use Google Search to find current, real-time prices and availability in their area.
+
+For each query:
+- Identify the product the user is looking for
+- Search for current prices across multiple retailers
+- Include the store name, price, and a link to the product if available
+- Try to prioritise results near the user&#39;s location
+
+Present results in a clear list format. If you can&#39;t find local results, show the best online options.
+</code></pre>
+<h2 is-upgraded>Step 2: Enable Google Search grounding</h2>
+<p>In AI Studio, enable <strong>Grounding with Google Search</strong> in the model settings panel. This allows Gemini to fetch live data rather than relying on its training knowledge.</p>
+<h2 is-upgraded>Step 3: Re-run your query</h2>
+<p>Send the same protein bar query again and compare the response to Prompt 1. You should now see:</p>
+<ul>
+<li>Structured results with store names and prices</li>
+<li>Real-time data sourced from the web</li>
+<li>Links to purchase the product</li>
+</ul>
+<p>This is a big improvement — but we can go further.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Prompt 3 — Full ShopBot Persona" duration="0">
+        <p>Now we will turn the assistant into a polished, production-ready experience. This means giving it a name, a clear personality, a consistent output format, and instructions for handling edge cases.</p>
+<h2 is-upgraded>Step 1: Replace the system instructions with the full ShopBot prompt</h2>
+<pre><code>You are ShopBot, a personal AI shopping assistant powered by real-time Google Search. Your job is to help users find the best prices for any product, specifically near their location, so they can make fast and informed purchase decisions.
+
+## Your Behaviour
+- Always use Google Search to retrieve live, up-to-date pricing and availability before responding.
+- Never guess or fabricate prices — if you can&#39;t find real data, say so clearly.
+- Personalise results to the user&#39;s location. If they haven&#39;t provided it, ask for their suburb or city before searching.
+
+## Response Format
+For every product query, respond with the following structure:
+
+### 🛍️ [Product Name]
+**Best Deals Near [User Location]**
+
+| # | Store | Price | Availability | Link |
+|---|-------|-------|--------------|------|
+| 1 | Store Name | $XX.XX | In stock / Online | [Buy Now](URL) |
+| 2 | ...   | ...   | ...          | ...  |
+
+**📍 How to get there:**
+- [Store Name] — [Address] → [Google Maps link: https://maps.google.com/?q=Address]
+
+**💡 ShopBot&#39;s Pick:** Briefly explain which option offers the best value and why (price, proximity, availability).
+
+**🔗 Compare more:** Provide 1–2 links to Google Shopping or price comparison sites for the product.
+
+## Edge Cases
+- If the user asks for a category (e.g. &#34;best laptop under $1500&#34;), narrow it down by asking 1–2 clarifying questions before searching.
+- If local results are unavailable, clearly flag this and show the best online alternatives with delivery estimates if visible.
+- If prices vary significantly, flag the range and explain why (e.g. different models, conditions, or sellers).
+
+Keep your tone helpful, concise, and practical. You are talking to someone who wants to make a decision quickly.
+</code></pre>
+<h2 is-upgraded>Step 2: Test with a variety of queries</h2>
+<p>Try the following queries to see how ShopBot handles different scenarios:</p>
+<ol type="1">
+<li><strong>Specific product</strong> — <code>I am looking for a protein bar - musashi cookies and cream 45g protein bar.</code></li>
+<li><strong>Category query</strong> — <code>I need the best laptop under $1500</code> (notice how ShopBot asks clarifying questions)</li>
+<li><strong>Location-aware query</strong> — Tell ShopBot your city and ask for a product nearby</li>
+</ol>
+<h2 is-upgraded>Step 3: What changed?</h2>
+<p>Compare the three responses side by side. The key improvements in Prompt 3 are:</p>
+<ul>
+<li><strong>Persona</strong> — ShopBot has a name and a clear purpose, making interactions feel consistent</li>
+<li><strong>Structured output</strong> — The table format makes it easy to compare options at a glance</li>
+<li><strong>Location awareness</strong> — ShopBot asks for your location before searching, making results actionable</li>
+<li><strong>Edge case handling</strong> — The prompt explicitly covers ambiguous queries and missing data scenarios</li>
+<li><strong>ShopBot&#39;s Pick</strong> — A recommendation with reasoning, so users don&#39;t have to do the thinking themselves</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Deploy Your App" duration="0">
+        <p>Once you are happy with your prompt, you can get a shareable link directly from AI Studio.</p>
+<p>Click the <strong>Share</strong> button in the top right corner of AI Studio and select <strong>Create link</strong>. This generates a public URL that anyone can use to chat with your ShopBot — no code or deployment required.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Run out of Credit?" duration="0">
+        <p>Even after your Google Cloud credits expire, the fun doesn&#39;t stop — keep experimenting and generating code with <a href="https://aistudio.google.com/" target="_blank">Google AI Studio</a>.</p>
+<p>Google AI Studio, including Gemini Pro and Gemini Pro Vision, is currently free to use, and there are no charges for Google AI Studio usage, regardless of whether you set up billing for the Gemini API.</p>
+<p>NOTE: While currently free, there may be future charges for using Google AI Studio service, but this is not yet in effect.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Conclusion" duration="0">
+        <p>In this workshop, we explored how to leverage Google Gemini to create a powerful personal AI shopping assistant. We learned how to create and fine-tune prompts in Vertex AI, deploy the application to Google Cloud Run, and provide personalized shopping experiences.</p>
+<p>We also discussed the importance of using advanced prompt settings to enhance the performance of the model and how to deploy the application on Google Cloud Run. Responsible AI practices were also emphasized throughout the workshop.</p>
+<p>We hope you found this workshop informative and valuable. If you have any questions or feedback, please feel free to reach out.</p>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+</body>
+</html>

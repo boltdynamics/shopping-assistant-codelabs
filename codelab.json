@@ -1,0 +1,23 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-04-08T11:39:19+10:00",
+  "id": "personal-ai-shopping-assistant",
+  "duration": 0,
+  "title": "Build your own personal AI shopping assistant using Google Gemini.",
+  "summary": "Build your own personal AI shopping assistant using Google Gemini",
+  "source": "hands-on-workshop.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": null,
+  "tags": [
+    "ai",
+    "codelabs",
+    "googlegemini"
+  ],
+  "url": "personal-ai-shopping-assistant"
+}
